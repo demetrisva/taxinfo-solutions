@@ -16,7 +16,7 @@ let pwaInstallPromptElement = null;
 const THREAD_CATALOG = [
 {"id": "december-developments", "primary": true, "categoryKey": "international", "category": "Updates", "tag": "Updates", "kicker": "December Review", "title": "Cyprus Tax Updates: December 23, 2026", "excerpt": "Year-end filing dates, DAC2/CRS downtime, VAT registration and January payroll changes.", "href": "december-2026-developments.html", "summary": "December tax notices and upcoming deadlines, with links to the source announcements.", "sources": 9, "updated": "December 23, 2026", "updatedIso": "2026-12-23", "cta": "Read December Update", "gradient": "linear-gradient(135deg, #0b6b58, #2ca58d)", "keywordChips": ["Cyprus December 2026 tax updates", "Cyprus December 31 tax deadlines", "Tax For All VAT registration"]},
 {"id": "november-developments", "primary": false, "categoryKey": "international", "category": "Updates", "tag": "Updates", "kicker": "November Review", "title": "Cyprus Tax Updates: November 6, 2026", "excerpt": "Conditional personal-return relief, the confirmed 2027 basic-goods VAT extension, Pillar Two and November filing dates.", "href": "november-2026-developments.html", "summary": "Official October notices and practical November actions, with scope and unresolved measures clearly identified.", "sources": 11, "updated": "December 23, 2026", "updatedIso": "2026-12-23", "cta": "Read November Update", "gradient": "linear-gradient(135deg, #0b6b58, #2ca58d)", "keywordChips": ["Cyprus November 2026 tax updates", "Cyprus November 30 tax relief", "Cyprus VAT 2027"]},
-{"id": "october-developments", "primary": false, "categoryKey": "international", "category": "Updates", "tag": "Updates", "kicker": "October Review", "title": "Cyprus Tax Developments: September 15\u2013October 19, 2026", "excerpt": "Annual PAYE return extended to November 30, zero-rate VAT on bread, milk, coffee, sugar, baby food, meat and fish to May 31, 2027, IBAN changes through Tax For All, the Pillar Two amending bill and beneficial-ownership confirmation by December 31.", "href": "october-2026-developments.html", "summary": "Ten official developments with worked examples, in-force status and the next ten weeks of deadlines.", "sources": 10, "updated": "October 19, 2026", "updatedIso": "2026-10-19", "cta": "Read October Update", "gradient": "linear-gradient(135deg, #0b6b58, #2ca58d)", "keywordChips": ["Cyprus October 2026 tax updates", "Cyprus zero VAT bread milk 2026", "Cyprus PAYE 2025 extension", "Cyprus beneficial owners confirmation 2026"]},
+{"id": "october-developments", "primary": false, "categoryKey": "international", "category": "Updates", "tag": "Updates", "kicker": "October Review", "title": "Cyprus Tax Developments: September 15\u2013October 19, 2026", "excerpt": "Annual PAYE return extended to November 30, zero-rate VAT on bread, milk, coffee, sugar, baby food, meat and fish to May 31, 2027, IBAN changes through Tax For All, the Pillar Two amending bill and beneficial-ownership confirmation by December 31.", "href": "october-2026-developments.html", "summary": "Ten official developments with worked examples, in-force status and the next ten weeks of deadlines.", "sources": 10, "updated": "December 23, 2026", "updatedIso": "2026-12-23", "cta": "Read October Update", "gradient": "linear-gradient(135deg, #0b6b58, #2ca58d)", "keywordChips": ["Cyprus October 2026 tax updates", "Cyprus zero VAT bread milk 2026", "Cyprus PAYE 2025 extension", "Cyprus beneficial owners confirmation 2026"]},
 {"id": "september-developments", "primary": false, "categoryKey": "international", "category": "Updates", "tag": "Updates", "kicker": "September Review", "title": "Cyprus Developments: August 18\u2013September 14, 2026", "excerpt": "Official updates on fuel relief, proposed child benefit changes, tax-system maintenance, NID and imaging-centre certificates.", "href": "september-2026-developments.html", "summary": "Five dated official announcements with practical follow-up and proposal status.", "sources": 5, "updated": "October 19, 2026", "updatedIso": "2026-10-19", "cta": "Read September Update", "gradient": "linear-gradient(135deg, #0c5c7a, #2ca58d)", "keywordChips": ["Cyprus September 2026 updates", "Cyprus fuel excise relief"]},
     {
         id: 'cross-border-tax-watch',
@@ -120,8 +120,8 @@ const THREAD_CATALOG = [
         href: 'thread-dividend-sdc-planning.html',
         summary: 'Dividend planning note on SDC, eligibility checks, and evidence expected before payment dates.',
         sources: 2,
-        updated: 'November 6, 2026',
-        updatedIso: '2026-11-06',
+        updated: 'December 23, 2026',
+        updatedIso: '2026-12-23',
         cta: 'Read Dividend Note',
         gradient: 'linear-gradient(135deg, #177e89, #8fc0a9)',
         keywordChips: ['Cyprus dividend tax 5%', 'Cyprus non-dom dividend planning']
@@ -174,8 +174,8 @@ const THREAD_CATALOG = [
         href: 'thread-crypto-disposal-evidence.html',
         summary: 'Crypto tax note focused on disposal evidence, wallet trails, and valuation discipline.',
         sources: 2,
-        updated: 'November 6, 2026',
-        updatedIso: '2026-11-06',
+        updated: 'December 23, 2026',
+        updatedIso: '2026-12-23',
         cta: 'Read Crypto Note',
         gradient: 'linear-gradient(135deg, #f4a261, #e9c46a)',
         keywordChips: ['Cyprus crypto tax 8%', 'Cyprus crypto disposal evidence']
@@ -192,8 +192,8 @@ const THREAD_CATALOG = [
         href: 'thread-housing-family-relief-docs.html',
         summary: 'Deduction and rent-payment checklist for TD59 support files, electronic evidence and year-end payroll reconciliation.',
         sources: 6,
-        updated: 'November 27, 2026',
-        updatedIso: '2026-11-27',
+        updated: 'December 23, 2026',
+        updatedIso: '2026-12-23',
         cta: 'Open Checklist',
         gradient: 'linear-gradient(135deg, #b56576, #e56b6f)',
         keywordChips: ['Cyprus family tax relief 2026', 'Cyprus electronic rent payments', 'Cyprus housing deduction documents']
@@ -462,6 +462,13 @@ function toggleAdvancedMode() {
     }
 }
 
+// Annualised Social Insurance ceilings for regular monthly pay.
+const SALARY_INSURANCE_CAPS = new Map([
+    ['2025', 66612],
+    ['2026', 68904],
+    ['2027', 73008]
+]);
+
 // --- 1. SALARY CALCULATOR LOGIC ---
 function calculateSalary() {
     // 1. Get Base Inputs
@@ -469,15 +476,15 @@ function calculateSalary() {
     if (!validateAmount('grossSalary', gross, 'salaryError', 'salaryResult')) return;
     const year = document.getElementById('taxYear').value;
 
-    if (!['2025', '2026'].includes(year)) {
-        document.getElementById('salaryError').textContent = 'Choose tax year 2025 or 2026.';
+    const annualSocialInsuranceCap = SALARY_INSURANCE_CAPS.get(year);
+    if (annualSocialInsuranceCap === undefined) {
+        document.getElementById('salaryError').textContent = 'Choose tax year 2025, 2026 or 2027.';
         document.getElementById('salaryResult').classList.add('hidden');
         return;
     }
 
     // 2. Social deductions used by the estimator.
-    // Employee SI: 8.8% up to the 2026 annual cap | GESY: 2.65% on gross
-    const annualSocialInsuranceCap = year === '2025' ? 66612 : 68904;
+    const usesReformRules = year !== '2025';
     const socialInsuranceRate = 0.088;
     const gesyRate = 0.0265;
 
@@ -506,7 +513,7 @@ function calculateSalary() {
         }
         // A. Children
         const children = parseInt(document.getElementById('childrenCount').value);
-        if (year === '2026') {
+        if (usesReformRules) {
             if (children >= 1) totalDeductions += 1000;
             if (children >= 2) totalDeductions += 1250;
             if (children >= 3) totalDeductions += (children - 2) * 1500;
@@ -519,12 +526,12 @@ function calculateSalary() {
         // B2. Rent Allowance (Max 2000)
         let rentDed = parseFloat(document.getElementById('rentDeduction').value) || 0;
         rentDed = Math.min(rentDed, 2000);
-        if (year === '2026') totalDeductions += Math.min(housingInt + rentDed, 2000);
+        if (usesReformRules) totalDeductions += Math.min(housingInt + rentDed, 2000);
 
         // C. Green Investment (Max 1000)
         let green = parseFloat(document.getElementById('greenDeduction').value) || 0;
         green = Math.min(green, 1000);
-        if (year === '2026') totalDeductions += green;
+        if (usesReformRules) totalDeductions += green;
 
         // D. Other IR59 Deductions (Unions, Donations, etc.)
         let ir59 = parseFloat(document.getElementById('ir59Deductions').value) || 0;
@@ -548,8 +555,8 @@ function calculateSalary() {
     let tax = 0;
     const noteElement = document.getElementById('taxComputationNote');
 
-    if (year === '2026') {
-        // 2026 progressive brackets from the current reform material.
+    if (usesReformRules) {
+        // Progressive brackets effective from the 2026 tax year.
         if (taxableIncome > 22000) {
             const taxableAmount = Math.min(taxableIncome, 32000) - 22000;
             tax += taxableAmount * 0.20;
@@ -566,9 +573,9 @@ function calculateSalary() {
             const taxableAmount = taxableIncome - 72000;
             tax += taxableAmount * 0.35;
         }
-        document.getElementById('outTaxLabel').innerText = "Income Tax (2026 Rules):";
+        document.getElementById('outTaxLabel').innerText = `Income Tax (${year} Rules):`;
         if (noteElement) {
-            noteElement.innerText = "2026 annual estimate: SI capped at EUR 68,904; GESY capped at EUR 180,000. Assumes one employer and regular monthly earnings throughout the year. Family income tests, single-parent uplift and special relief interactions are not calculated. Enter only independently confirmed deductions.";
+            noteElement.innerText = `${year} annual estimate. SI earnings ceiling EUR ${formatMoney(annualSocialInsuranceCap)}. GESY earnings ceiling EUR 180,000. Assumes one employer and regular monthly earnings throughout the year. Enter only independently confirmed deductions. Use the official T.D.59 tools for family eligibility, single-parent uplift and special relief interactions.`;
         }
     } else {
         // 2025 progressive brackets.

@@ -26,6 +26,11 @@ test('year-specific salary caps and GESY ceiling', () => {
     assert.equal(el('outSocial').innerText, '€10,834');
     el('taxYear').value='2025'; context.calculateSalary();
     assert.equal(el('outSocial').innerText, '€10,632');
+    el('taxYear').value='2027'; context.calculateSalary();
+    assert.equal(el('outSocial').innerText, '€11,195');
+    assert.equal(el('outTax').innerText, '€54,382');
+    assert.equal(el('outNet').innerText, '€134,423');
+    assert.match(el('taxComputationNote').innerText, /2027.*73,008/);
 });
 test('2026 family deductions use shared housing cap and correct fourth/fifth child amounts', () => {
     const {context,el} = calculator({grossSalary:60000,taxYear:2026,advancedModeToggle:true,deductionEligibility:true,
@@ -34,6 +39,8 @@ test('2026 family deductions use shared housing cap and correct fourth/fifth chi
     // 60,000 - 6,870 social - 5,250 children - 2,000 housing/rent - 1,000 green = 44,880.
     assert.equal(el('outTax').innerText,'€5,364');
     el('childrenCount').value='5'; context.calculateSalary();
+    assert.equal(el('outTax').innerText,'€4,914');
+    el('taxYear').value='2027'; context.calculateSalary();
     assert.equal(el('outTax').innerText,'€4,914');
     el('taxYear').value='2025'; context.calculateSalary();
     assert.equal(el('outTax').innerText,'€8,824');
@@ -108,7 +115,7 @@ test('malformed numeric amounts and unsupported salary years do not yield estima
         context.calculateSalary(); assert.match(el('salaryError').textContent,/Enter an amount/);
         context.calculateBusiness(); assert.match(el('businessError').textContent,/Enter an amount/);
     }
-    const {context,el}=calculator({grossSalary:30000,taxYear:2027});
+    const {context,el}=calculator({grossSalary:30000,taxYear:2028});
     context.calculateSalary(); assert.match(el('salaryError').textContent,/Choose tax year/);
 });
 
