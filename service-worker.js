@@ -1,5 +1,5 @@
-const SHELL_CACHE = 'taxinfo-shell-v20261127';
-const ASSET_CACHE = 'taxinfo-assets-v20261127';
+const SHELL_CACHE = 'taxinfo-shell-v20261223-polish';
+const ASSET_CACHE = 'taxinfo-assets-v20261223-polish';
 const APP_SHELL_PATHS = [
   '/',
   '/index.html',
