@@ -79,7 +79,7 @@ test('publisher code is limited to editorial pages and ad requests remain paused
     for (const file of fs.readdirSync('.').filter(f=>f.endsWith('.html')&&!f.startsWith('google'))) {
         const html=fs.readFileSync(file,'utf8');
         assert.equal((html.match(/name="google-adsense-account"/g)||[]).length,1,file);
-        const eligible = file.startsWith('thread-') || ['index.html','cyprus-tax-guide-2026.html','resources.html','september-2026-developments.html','october-2026-developments.html','november-2026-developments.html'].includes(file);
+        const eligible = file.startsWith('thread-') || ['index.html','cyprus-tax-guide-2026.html','resources.html','september-2026-developments.html','october-2026-developments.html','november-2026-developments.html','december-2026-developments.html'].includes(file);
         const loader = /<script\b[^>]*\bsrc="https:\/\/pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js\?/g;
         const loaders = [...html.matchAll(loader)];
         assert.equal(loaders.length,eligible ? 1 : 0,file);
@@ -119,4 +119,17 @@ test('calendar shows all obligations sharing the next date',()=>{
     assert.match(el('next-deadline-title').innerText,/2025 employee return: file and pay for conditional relief/);
     assert.match(el('next-deadline-title').innerText,/Annual PAYE 2025/);
     assert.equal(el('days-left').innerText,'10 Days Left');
+});
+
+test('year-end calendar groups December 31 obligations and continues into January', () => {
+    const {context, el} = calculator();
+    for (const [today, expected, days] of [
+        ['2026-12-23', /provisional tax.*November monthly PAYE.*beneficial-ownership/, '8 Days Left'],
+        ['2027-01-01', /December monthly PAYE return/, '30 Days Left']
+    ]) {
+        vm.runInContext(`Date = class extends Date { constructor(...args) { super(...(args.length ? args : ['${today}T12:00:00+02:00'])); } };`, context);
+        context.initCalendar();
+        assert.match(el('next-deadline-title').innerText, expected);
+        assert.equal(el('days-left').innerText, days);
+    }
 });
